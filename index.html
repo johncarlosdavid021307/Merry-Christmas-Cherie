@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="A Christmas greeting page. It draws a 3D sine-wave Christmas tree and shaded 3D gift boxes from math equations on a light red sparkly background, with the equations listed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;padding:16px;text-align:center;font-family:Georgia,serif;color:#4a0f0f;background:radial-gradient(ellipse at top,#ffa9a0 0%,#ff8278 55%,#f2675d 100%) fixed}
+h1{color:#8b0016;text-shadow:0 0 10px #ffd6d0;margin:8px 0 0;font-size:2.2rem}
+.g{color:#0f4d26;font-weight:bold;font-size:1.2rem}
+canvas#c{width:100%;max-width:420px;height:auto;background:#ff9c92;border-radius:12px;border:2px solid #8b001666;position:relative;z-index:1}
+pre{text-align:left;overflow-x:auto;background:#ffe3de;color:#2b1010;padding:12px;border-radius:8px;font-size:12px;max-width:560px;margin:12px auto;position:relative;z-index:1}
+p,#qr{position:relative;z-index:1}
+#qr{display:inline-block;background:#fff;padding:10px;border-radius:8px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#f{max-width:560px;margin:10px auto;text-align:left;position:relative;z-index:1}
+.eq{background:#ffe3de;border-radius:10px;padding:10px 12px;margin:8px 0;font-family:monospace;font-size:13px;color:#2b1010;word-break:break-word;border-left:8px solid #8b0016}
+.eq b{display:block;font-size:22px;color:#8b0016;margin-bottom:4px}
+.eq div{padding:3px 0;border-top:1px dashed #8b001644}
+</style></head><body>
+<canvas id="snow"></canvas>
+<h1>🎄 Merry Christmas 🎄</h1>
+<p class="g">Namamasko po<br>If kausap this Christmas</p>
+<canvas id="c" width="560" height="760"></canvas>
+<h2 style="color:#8b0016;position:relative;z-index:1;margin:18px 0 0">The Equations</h2>
+<div id="f"></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const X0=-2,X1=28,Y0=-7,Y1=27,sx=cv.width/(X1-X0),sy=cv.height/(Y1-Y0);
+const P=([x,y])=>[(x-X0)*sx,cv.height-(y-Y0)*sy];
+function path(pts){g.beginPath();pts.forEach((p,i)=>{const[a,b]=P(p);i?g.lineTo(a,b):g.moveTo(a,b)})}
+function poly(pts,fill,stroke,lw){path(pts);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||2;g.stroke()}}
+function line(pts,col,lw){path(pts);g.strokeStyle=col;g.lineWidth=lw||3;g.stroke()}
+const ell=(cx,cy,rx,ry,a0,a1)=>{const p=[];for(let i=0;i<=80;i++){const t=(a0+(a1-a0)*i/80)*Math.PI/180;p.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return p};
+const out=[];
+out.push('C = x = 12.5 \u00b1 6(14-y)/6\u00b7[1+0.15 sin(4y)]  {8<=y<=14} ; base y = 8 - 0.9\u221a(1-((x-12.5)/w)^2) ; balls (x-9.9)^2+(y-9.4)^2=0.2025 , (x-14.9)^2+(y-9.8)^2=0.2025 , (x-12.5)^2+(y-10.2)^2=0.2025');
+out.push('H = x = 12.5 \u00b1 4.8(18-y)/6.5\u00b7[1+0.15 sin(4y)]  {11.5<=y<=18} ; base y = 11.5 - 0.9\u221a(1-((x-12.5)/w)^2) ; balls (x-11.2)^2+(y-14.3)^2=0.2025 , (x-13.9)^2+(y-14.6)^2=0.2025');
+out.push('E = x = 12.5 \u00b1 3.6(22-y)/6.5\u00b7[1+0.15 sin(4y)]  {15.5<=y<=22} ; base y = 15.5 - 0.9\u221a(1-((x-12.5)/w)^2) ; star (12.5+r cos t, 23+r sin t), t=90deg+36deg*k, k=0..9, r=1.3 (k even) or 0.55 (k odd) ; balls (x-11.8)^2+(y-18.3)^2=0.2025 , (x-13.3)^2+(y-18.6)^2=0.2025');
+out.push('R = front [1.5<=x<=7.5, 0<=y<=3.5] ; top y=3.5+s, x=1.5+s..7.5+s ; side x=7.5+s, y=s..3.5+s ; s=0..0.8 ; ribbon x=4.5, y=1.75 ; ribbon width 4.05<=x<=4.95 and 1.35<=y<=2.15 ; bow ((x-4.9-/+0.8)/0.8)^2+((y-4.9)/0.6)^2=1 ; knot (x-4.9)^2+(y-4.5)^2=0.1225');
+out.push('I = front [9.5<=x<=15.5, 0<=y<=4.2] ; top y=4.2+s, x=9.5+s..15.5+s ; side x=15.5+s, y=s..4.2+s ; s=0..0.8 ; ribbon x=12.5, y=2.1 ; ribbon width 12.05<=x<=12.95 and 1.7<=y<=2.5 ; bow ((x-12.9-/+0.8)/0.8)^2+((y-5.6)/0.6)^2=1 ; knot (x-12.9)^2+(y-5.2)^2=0.1225');
+out.push('E = front [17.5<=x<=23.5, 0<=y<=3] ; top y=3+s, x=17.5+s..23.5+s ; side x=23.5+s, y=s..3+s ; s=0..0.8 ; ribbon x=20.5, y=1.5 ; ribbon width 20.05<=x<=20.95 and 1.1<=y<=1.9 ; bow ((x-20.9-/+0.8)/0.8)^2+((y-4.4)/0.6)^2=1 ; knot (x-20.9)^2+(y-4.0)^2=0.1225');
+const cx=12.5,W=y=>6*(22-y)/14*(1+0.18*Math.sin(3.5*y));
+// 3D trunk
+{const[a,b]=P([cx-1,8.5]);const gr=g.createLinearGradient(a,0,a+2*sx,0);gr.addColorStop(0,'#5a3718');gr.addColorStop(.5,'#9b6b3a');gr.addColorStop(1,'#4a2c12');g.fillStyle=gr;g.fillRect(a,b,2*sx,1.5*sy)}
+// 3D tree: 3 stacked sine-wave cone tiers, shaded, with ornaments
+[[8,14,6],[11.5,18,4.8],[15.5,22,3.6]].forEach(([lo,hi,wb])=>{
+ const w=y=>wb*(hi-y)/(hi-lo)*(1+0.15*Math.sin(4*y));
+ const yy=[];for(let i=0;i<=120;i++)yy.push(lo+(hi-lo)*i/120);
+ const Lf=yy.map(y=>[cx-w(y),y]),Rt=yy.map(y=>[cx+w(y),y]);
+ const bot=ell(cx,lo,w(lo),.9,0,-180);
+ const[a1]=P([cx-wb*1.1,0]),[b1]=P([cx+wb*1.1,0]);
+ const gr=g.createLinearGradient(a1,0,b1,0);
+ gr.addColorStop(0,'#0b4d26');gr.addColorStop(.3,'#3be07c');gr.addColorStop(.6,'#1b9a4f');gr.addColorStop(1,'#062e15');
+ poly([...Lf,...Rt.slice().reverse(),...bot],gr,'#052e16',3);
+ line(bot,'#031d0d',4);
+ line(ell(cx-.2,lo+.5,w(lo)*.8,.7,-170,-100),'#a6ffc7',2);
+});
+[[-2.6,9.4,'#e74c3c'],[2.4,9.8,'#f1c40f'],[0,10.2,'#5dade2'],[-1.3,14.3,'#f1c40f'],[1.4,14.6,'#e74c3c'],[-.7,18.3,'#5dade2'],[.8,18.6,'#e74c3c']].forEach(([ox,oy,c])=>{
+ const[a2,b2]=P([cx+ox,oy]),r=.45*sx;
+ const rg=g.createRadialGradient(a2-r*.3,b2-r*.3,r*.1,a2,b2,r);
+ rg.addColorStop(0,'#fff');rg.addColorStop(.35,c);rg.addColorStop(1,'#000a');
+ g.fillStyle=rg;g.beginPath();g.arc(a2,b2,r,0,7);g.fill()});
+{const st=[];for(let i=0;i<10;i++){const r=i%2?.55:1.3,t=Math.PI/2+i*Math.PI/5;st.push([cx+r*Math.cos(t),23+r*Math.sin(t)])}
+poly(st,'#ffd23f','#b8860b',2)}
+// 3D gifts (oblique depth dx=.8, dy=.8)
+const dx=.8,dy=.8,RB='#ffe9a8',RBS='#b8860b';
+[[1,1.5,6,3.5,'#8e44ad','#b06ad0','#6c3483'],[2,9.5,6,4.2,'#f1c40f','#ffe066','#c9a000'],[3,17.5,6,3,'#2e86de','#5dade2','#1f5fa6']].forEach(([n,x,w,h,f,t,s])=>{
+ poly([[x+w,0],[x+w+dx,dy],[x+w+dx,h+dy],[x+w,h]],s,'#0003',1);
+ poly([[x,0],[x+w,0],[x+w,h],[x,h]],f,'#0003',1);
+ poly([[x,h],[x+w,h],[x+w+dx,h+dy],[x+dx,h+dy]],t,'#0003',1);
+ const m=x+w/2;
+ poly([[m-.45,0],[m+.45,0],[m+.45,h],[m-.45,h]],RB);
+ poly([[m-.45,h],[m+.45,h],[m+.45+dx,h+dy],[m-.45+dx,h+dy]],RB);
+ poly([[x,h/2-.4],[x+w,h/2-.4],[x+w,h/2+.4],[x,h/2+.4]],RB);
+ poly([[x+w,h/2-.4],[x+w+dx,h/2-.4+dy],[x+w+dx,h/2+.4+dy],[x+w,h/2+.4]],RB);
+ const bx=m+dx/2,by=h+dy;
+ poly(ell(bx-.8,by+.6,.8,.6,0,360),RB,RBS,2);poly(ell(bx+.8,by+.6,.8,.6,0,360),RB,RBS,2);poly(ell(bx,by+.2,.35,.35,0,360),RBS);
+});
+{const box=document.getElementById('f'),cols=['#1e8449','#1e8449','#1e8449','#8e44ad','#d4ac0d','#2e86de'];
+out.forEach((l,n)=>{const i=l.indexOf(' = '),d=document.createElement('div');d.className='eq';d.style.borderLeftColor=cols[n]||'#8b0016';const h=document.createElement('b');h.textContent=l.slice(0,i)+' =';d.appendChild(h);l.slice(i+3).split(' ; ').forEach(t=>{const r=document.createElement('div');r.textContent=t;d.appendChild(r)});box.appendChild(d)})}
+g.textAlign='center';g.fillStyle='#8b0016';g.font='bold 26px Georgia';
+{const[a,b]=P([cx,25.5]);g.fillText('Merry Christmas',a,b);}
+g.fillStyle='#0f4d26';g.font='bold 20px Georgia';
+{const[a,b]=P([cx,-2.5]);g.fillText('Namamasko po',a,b);g.fillText('If kausap this Christmas',a,b+26);}
+// sparkles
+const sc=document.getElementById('snow'),s=sc.getContext('2d');let fl=[];
+function rs(){sc.width=innerWidth;sc.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
+(function t(){s.clearRect(0,0,sc.width,sc.height);fl.forEach((f,i)=>{f.d+=.04;f.y+=f.v*.3;if(f.y>sc.height)f.y=-10;const a=.5+.5*Math.sin(f.d),R=f.r*3*a+1;s.globalAlpha=a;s.fillStyle=i%2?'#fff':'#ffd54a';s.beginPath();s.moveTo(f.x,f.y-R);s.quadraticCurveTo(f.x,f.y,f.x+R,f.y);s.quadraticCurveTo(f.x,f.y,f.x,f.y+R);s.quadraticCurveTo(f.x,f.y,f.x-R,f.y);s.quadraticCurveTo(f.x,f.y,f.x,f.y-R);s.fill()});s.globalAlpha=1;requestAnimationFrame(t)})();
+
+</script></body></html>
